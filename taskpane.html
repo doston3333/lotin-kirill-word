@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lotin ↔ Кирилл</title>
+  <link rel="stylesheet" href="taskpane.css">
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script src="lib/lotin-kirill.umd.js"></script>
+  <script src="lib/lotin-kirill-exceptions.umd.js"></script>
+  <script src="plan.js"></script>
+  <script src="convert.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Lotin ↔ Кирилл</h1>
+
+    <section>
+      <h2>Qaysi alifboga oʻgiramiz?</h2>
+      <div class="targets" role="radiogroup" aria-label="Qaysi alifboga">
+        <label><input type="radio" name="to" value="cyrillic" checked><span><b>Кирилл</b><small>Ўзбекча</small></span></label>
+        <label><input type="radio" name="to" value="latin1995"><span><b>Lotin</b><small>oʻ, gʻ, sh, ch</small></span></label>
+        <label><input type="radio" name="to" value="latin2026"><span><b>Lotin 2026</b><small>ö, ğ, ş, ç</small></span></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Nimani?</h2>
+      <div class="scope">
+        <label><input type="radio" name="scope" value="document" checked> Butun hujjatni</label>
+        <label><input type="radio" name="scope" value="selection"> Faqat belgilangan matnni</label>
+      </div>
+    </section>
+
+    <button id="run" type="button" disabled>Oʻgirish</button>
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <details>
+      <summary>Qoʻshimcha sozlamalar</summary>
+      <label class="field">Hozirgi matn qaysi alifboda?
+        <select id="from">
+          <option value="auto" selected>Oʻzi aniqlasin (tavsiya)</option>
+          <option value="latin1995">Lotin (oʻ, sh)</option>
+          <option value="latin2026">Lotin 2026 (ö, ş)</option>
+          <option value="cyrillic">Кирилл</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="exceptions" checked> Istisno soʻzlarni hisobga olish
+        <small>masalan, litsey → лицей, oktabr → октябрь</small></label>
+    </details>
+
+    <p class="hint">Natija yoqmasa, <kbd>Ctrl</kbd>+<kbd>Z</kbd> (Mac: <kbd>⌘</kbd>+<kbd>Z</kbd>) bosib qaytaring.
+      Katta hujjatdan oldin nusxasini saqlab qoʻying.</p>
+  </main>
+  <script src="taskpane.js"></script>
+</body>
+</html>

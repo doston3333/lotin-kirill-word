@@ -1,0 +1,71 @@
+:root {
+  --bg: #ffffff;
+  --text: #1f1f1f;
+  --muted: #616161;
+  --line: #d1d1d1;
+  --accent: #185abd;
+  --accent-text: #ffffff;
+  --accent-soft: #e8f0fb;
+  --error: #b10e1c;
+  --ok: #0e7a0d;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f1f1f;
+    --text: #f0f0f0;
+    --muted: #adadad;
+    --line: #4a4a4a;
+    --accent: #4f8fe8;
+    --accent-text: #0b1a2e;
+    --accent-soft: #1d2d44;
+    --error: #ff8a8a;
+    --ok: #7fd17e;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+main { padding: 16px; max-width: 420px; }
+h1 { font-size: 20px; margin: 0 0 16px; font-weight: 600; }
+h2 { font-size: 13px; margin: 0 0 8px; font-weight: 600; color: var(--muted); }
+section { margin-bottom: 18px; }
+
+.targets { display: grid; gap: 8px; }
+.targets label { display: block; cursor: pointer; }
+.targets input { position: absolute; opacity: 0; pointer-events: none; }
+.targets span {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px;
+}
+.targets b { font-size: 15px; font-weight: 600; }
+.targets small { color: var(--muted); }
+.targets input:checked + span { border: 2px solid var(--accent); background: var(--accent-soft); padding: 9px 11px; }
+.targets input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.scope { display: grid; gap: 6px; }
+.scope label, .check { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.scope input, .check input { margin: 3px 0 0; accent-color: var(--accent); }
+
+#run {
+  width: 100%; padding: 11px; font: inherit; font-size: 16px; font-weight: 600;
+  color: var(--accent-text); background: var(--accent); border: 0; border-radius: 6px; cursor: pointer;
+}
+#run:disabled { opacity: 0.55; cursor: default; }
+#status { min-height: 1.45em; margin: 10px 0 16px; }
+#status.error { color: var(--error); }
+#status.ok { color: var(--ok); }
+
+details { border-top: 1px solid var(--line); padding-top: 10px; margin-bottom: 14px; }
+summary { cursor: pointer; color: var(--muted); }
+.field { display: grid; gap: 4px; margin: 12px 0; }
+select { font: inherit; padding: 6px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+.check { flex-wrap: wrap; }
+.check small { flex-basis: 100%; padding-left: 21px; color: var(--muted); }
+
+.hint { font-size: 12px; color: var(--muted); }
+kbd { font: inherit; padding: 0 4px; border: 1px solid var(--line); border-radius: 3px; }
