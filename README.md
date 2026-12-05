@@ -8,7 +8,8 @@ It adds a **Lotin ↔ Кирилл** button to Word's Home tab. The panel conver
 headers, footers, footnotes) or just the selection. It replaces word by word, so bold, italic, colours and fonts
 stay where they were. Words that rules link across a space, like `25 март` → `25-mart`, are converted together.
 
-Works in Word 2016 or later on Windows and Mac, and Word on the web (Word API 1.3).
+Works in Word on the web (free with a personal Microsoft account), Microsoft 365, and Office 2021 or later on Windows
+and Mac. It needs Word API 1.3, so volume-licensed Word 2016 and 2019 can't run it.
 
 **Installing it:** see [QOLLANMA.md](QOLLANMA.md) (in Uzbek, for the person using it).
 
